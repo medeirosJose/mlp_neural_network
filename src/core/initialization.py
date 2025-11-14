@@ -8,15 +8,22 @@ def initialize_weights(
     method="random",
 ):
 
+    # maybe add initialization variants for each method,
+    # like the normal distribution version of xavier and he
+
     weight = 0
     if method == "random":
         weight = np.random.randn(n_inputs, n_outputs) * 0.1
-    elif method == "xavier":
-        pass
-    elif method == "he":
-        pass
-    elif method == "lecun":
-        pass
+    elif method == "xavier_uniform":
+        limit = np.sqrt(6.0 / float(n_inputs + n_outputs))
+        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+    elif method == "he_uniform":
+        limit = np.sqrt(6.0 / float(n_inputs))
+        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+    elif method == "lecun_uniform":
+        limit = np.sqrt(3.0 / float(n_inputs))
+        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+
     else:
         raise ValueError(
             f"Unknown initialization method '{method}'. "
