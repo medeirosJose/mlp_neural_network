@@ -33,5 +33,5 @@ def initialize_weights(
     return weight
 
 
-def initialize_biases():
-    pass
+def initialize_biases(n_outputs, value=0.0):
+    return np.full((1, n_outputs), value)
