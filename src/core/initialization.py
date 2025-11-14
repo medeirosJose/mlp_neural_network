@@ -33,5 +33,8 @@ def initialize_weights(
     return weight
 
 
-def initialize_biases(n_outputs, value=0.0):
+def initialize_biases(
+    n_outputs, value=0.0
+):  # value is default 0.0 but can be changed by the user if needed
+    # for example in relu activations, small positive biases can help
     return np.full((1, n_outputs), value)
