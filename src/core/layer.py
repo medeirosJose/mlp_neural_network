@@ -1,0 +1,78 @@
+from src.core.initialization import initialize_weights, initialize_biases
+
+import numpy as np
+
+# interesting video for this part -> https://www.youtube.com/watch?v=gmjzbpSVY1A&list=PLQVvvaa0QuDcjD5BAw2DxE6OF2tius3V3&index=6
+class Layer:
+    """
+    Represents a single layer in a neural network.
+
+    This class encapsulates the layer's weights, biases, and the
+    logic for both the forward and backward propagation.
+
+    Attributes:
+        weights (array): The weight matrix (W) of the layer
+        biases (array): The bias vector (b) of the layer
+        activation (function): The activation function to be used
+        activation_deriv (function): The derivative of the activation function
+        inputs (array): Saves the input from the feedForward pass
+        v (array): Saves the linear combination (V) from the feedForward pass
+    """
+    def __init__(
+        self,
+        n_inputs,
+        n_outputs,
+        activation_function,
+        activation_derivative,
+        weight_init_method="random",
+        bias_init_value=0.0,
+    ):
+        """
+        Initializes the layer's parameters (weights and biases).
+
+        Args:
+            n_inputs (int): --
+            n_outputs (int): --
+            activation_function (function): The activation function for this layer
+            activation_derivative (function): The derivative of the activation function
+            weight_init_method: --
+            bias_init_value: --
+        """
+
+        self.n_inputs = n_inputs
+        self.n_outputs = n_outputs
+
+        self.activation_function = activation_function
+        self.activation_derivative = activation_derivative
+
+        self.inputs = None
+        self.v = None
+
+        self.weights = initialize_weights(n_inputs, n_outputs, weight_init_method)
+        self.biases = initialize_biases(n_outputs, bias_init_value)
+
+    def feedForward(self, inputs):
+        """
+            Executes feedforward for this layer.
+
+            Args:
+                inputs (array): The output (activation) of the previous layer
+                Shape: (n_inputs, num_samples)
+            Returns:
+                array: The output (activation) of this layer
+        """
+        # Summation (∑)
+        v = np.dot(self.weights, inputs) + self.biases
+
+        # Activation
+        outputs = self.activation(v)
+
+        # Saves the values
+        self.inputs = inputs
+        self.v = v
+
+        return outputs
+
+    # we might need all activation functions derivatives here later
+    def backPropagation():
+        pass
