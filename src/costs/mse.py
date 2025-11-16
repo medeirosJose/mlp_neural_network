@@ -6,9 +6,10 @@ def mse(real_values, predicted_values):
      It's range is between 0 and 1.
 
     Args:
-        x (array): Input array.
+        real_values (array): Input array.
+        predicted_values (array): Input array
     Returns:
-        array: the mean squared error for the input.
+        float: the mean squared error for the input.
     """
     return np.mean((real_values - predicted_values)**2)
 
