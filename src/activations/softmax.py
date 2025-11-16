@@ -10,6 +10,4 @@ def softmax(v):
     Returns: array: the element-wise softmax activation of the input.
     """
     exp = np.exp(v)
-    sum = exp.sum()
-    return exp/sum
-
+    return exp/np.sum(exp, axis=1, keepdims=True)
