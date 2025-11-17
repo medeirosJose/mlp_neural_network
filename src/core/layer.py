@@ -1,4 +1,5 @@
 """Module for the neural network layer class"""
+
 import numpy as np
 from src.core.initialization import initialize_weights, initialize_biases
 
@@ -20,6 +21,7 @@ class Layer:
         inputs (array): Saves the input from the feedForward pass
         v (array): Saves the linear combination (V) from the feedForward pass
     """
+
     def __init__(
         self,
         n_inputs,
@@ -57,13 +59,13 @@ class Layer:
 
     def feed_forward(self, inputs):
         """
-            Executes feedforward for this layer.
+        Executes feedforward for this layer.
 
-            Args:
-                inputs (array): The output (activation) of the previous layer
-                Shape: (n_inputs, num_samples)
-            Returns:
-                array: The output (activation) of this layer
+        Args:
+            inputs (array): The output (activation) of the previous layer
+            Shape: (n_inputs, num_samples)
+        Returns:
+            array: The output (activation) of this layer
         """
         # Summation (∑)
         v = np.dot(self.weights, inputs) + self.biases
