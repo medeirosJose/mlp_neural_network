@@ -1,0 +1,39 @@
+""" Module for the neutral network class"""
+import numpy as np
+from src.core.layer import Layer 
+from src.optimizers.gradient_descent import gradient_descent_layer
+#from src.costs.cce import cce, cce_derivative
+#from src.costs.mse import mse, mse_derivative
+
+class Network:
+    """
+    The main Network class.
+
+    Manages the Layer list and the complete training process
+    (Forward, Backward, Gradient Descent).
+    """
+    def __init__(
+            self,
+            cost_function,
+            cost_derivative,
+            learning_rate=0.01
+    ):
+        self.layers = []
+        self.cost = cost_function
+        self.cost_deriv = cost_derivative
+        self.learning_rate = learning_rate
+
+    def add_layer(self, layer):
+        pass
+
+    def feed_forward(self, inputs):
+        pass
+
+    def back_propagation(self):
+        pass
+
+    def gradient_descent(self):
+        pass
+
+    def fit(self):
+        pass
