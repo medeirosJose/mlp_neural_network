@@ -45,8 +45,11 @@ class Network:
 
         return current_out
 
-    def back_propagation(self):
-        pass
+    def back_propagation(self, y_true, y_pred):
+        error = self.cost_deriv(y_true, y_pred)
+
+        for layer in reversed(self.layers):
+            error = layer.back_propagation(error)
 
     def gradient_descent(self):
         """

@@ -52,6 +52,9 @@ class Layer:
 
         self.weights = initialize_weights(n_inputs, n_outputs, weight_init_method)
         self.biases = initialize_biases(n_outputs, bias_init_value)
+        
+        self.d_weights = None
+        self.d_bias = None
 
     def feed_forward(self, inputs):
         """
@@ -75,6 +78,29 @@ class Layer:
 
         return outputs
 
-    # we might need all activation functions derivatives here later
-    def back_propagation():
-        pass
+    def back_propagation(self, error):
+        """
+            Executes backpropagation for this layer.
+
+            Args:
+                inputs (array): The output error of the previous layer
+            Returns:
+                array: The output cost of this layer
+        """
+        
+        #calculate the derivative of the activation function
+        local_gradient = self.activation_derivative(self.v)
+        
+        #calculate the cost of this layer
+        delta = np.multiply(error, local_gradient)
+        
+        #calculate the weights gradient
+        self.d_weights = self.inputs.T.dot(delta)
+        
+        #calculate the bias gradient
+        self.d_bias = np.sum(delta, axis=0, keepdims=True)
+        
+        #propagate the cost
+        error_propagated = np.dot(delta, self.weights.T)
+
+        return error_propagated
