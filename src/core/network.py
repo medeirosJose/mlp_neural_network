@@ -1,0 +1,95 @@
+""" Module for the neutral network class"""
+from src.costs.gradient_descent import gradient_descent_layer
+
+class Network:
+    """
+    The main Network class.
+
+    Manages the Layer list and the complete training process
+    (Forward, Backward, Gradient Descent).
+    """
+    def __init__(
+            self,
+            cost_function,
+            cost_derivative,
+            learning_rate=0.01
+    ):
+        self.layers = []
+        self.cost = cost_function
+        self.cost_deriv = cost_derivative
+        self.learning_rate = learning_rate
+
+    def add_layer(self, layer):
+        """
+        Adds a layer to the network.
+
+        Args:
+            layer (Layer): A Layer object
+        """
+        self.layers.append(layer)
+
+    def feed_forward(self, inputs):
+        """
+        Execute the feedforward for all layers.
+
+        Args:
+            inputs (array): The input data for the network.
+
+        Returns:
+            array: The final output (prediction) from the last layer.
+        """
+        current_out = inputs
+
+        for layer in self.layers:
+            current_out = layer.feed_forward(current_out)
+
+        return current_out
+
+    def back_propagation(self):
+        pass
+
+    def gradient_descent(self):
+        """
+        Execute the gradient descent.
+        
+        Iterates over all layers in the network and updates their weights 
+        and biases using the gradients calculated during the backpropagation 
+        pass and the network's learning rate.
+
+        """
+        for layer in self.layers:
+            w_next, b_next = gradient_descent_layer(
+                weights=layer.weights,
+                biases=layer.biases,
+                dw=layer.d_weights,
+                db=layer.d_biases,
+                learning_rate=self.learning_rate
+            )
+            layer.weights = w_next
+            layer.biases = b_next
+
+    def train(self, x_train, y_train, epochs):
+        """
+        The main training loop of the network.
+        
+        iterates over the training data for a number of epochs,
+        executing the complete learning cycle (forward, backward, update)
+
+        Args:
+            X_train (array): The input data for training.
+            y_train (array): The training labels (correct answers).
+            epochs (int): The number of times the training cycle should
+              be repeated over the entire dataset.
+        """
+        print(f"Starting training by {epochs} epochs...")
+        for epoch in range (1, epochs+1):
+
+            y_pred = self.feed_forward(x_train)
+            cost = self.cost(y_pred, y_train)
+            #self.back_propagation(y_pred, y_train)
+            self.gradient_descent()
+
+            if epoch % 10 == 0 or epoch == 1:
+                print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {cost:.4f}")
+
+        print("Complete training")
