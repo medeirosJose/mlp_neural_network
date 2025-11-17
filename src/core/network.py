@@ -44,7 +44,21 @@ class Network:
         pass
 
     def gradient_descent(self):
-        pass
+        """
+        Execute the gradient descent.
+        
+        Updates the weights and biases of each layer
+        """
+        for layer in self.layers:
+            w_next, b_next = gradient_descent_layer(
+                weights=layer.weights,
+                biases=layer.biases,
+                dw=layer.d_weights,
+                db=layer.d_biases,
+                learning_rate=self.learning_rate
+            )
+            layer.weights = w_next
+            layer.biases = b_next
 
     def fit(self):
         pass
