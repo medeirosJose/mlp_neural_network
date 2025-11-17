@@ -1,3 +1,5 @@
+"""Softmax activation function implementation"""
+
 import numpy as np
 
 def softmax(v):
@@ -12,4 +14,3 @@ def softmax(v):
     exp = np.exp(v)
     sum = exp.sum()
     return exp/sum
-

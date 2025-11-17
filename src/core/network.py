@@ -45,8 +45,20 @@ class Network:
 
         return current_out
 
-    def back_propagation(self, y_true, y_pred):
-        error = self.cost_deriv(y_true, y_pred)
+    def back_propagation(self, y_train, y_pred):
+        """
+        Execute the backward phase of backpropagation through all layers, 
+        starting from the last one.
+        
+        Computes the derivative of the cost function with respect to the network's
+        output (initial error) and propagates this error backward through each layer.
+        Each layer returns the error to be propagated to the previous one.
+
+        Args:
+            y_train (array): The true labels.
+            y_pred  (array): The predicted output from the network.
+        """
+        error = self.cost_deriv(y_train, y_pred)
 
         for layer in reversed(self.layers):
             error = layer.back_propagation(error)
@@ -65,8 +77,8 @@ class Network:
                 weights=layer.weights,
                 biases=layer.biases,
                 dw=layer.d_weights,
-                db=layer.d_biases,
-                learning_rate=self.learning_rate
+                db=layer.d_bias,
+                learning_rate=self.learning_rate,
             )
             layer.weights = w_next
             layer.biases = b_next
@@ -88,8 +100,8 @@ class Network:
         for epoch in range (1, epochs+1):
 
             y_pred = self.feed_forward(x_train)
-            cost = self.cost(y_pred, y_train)
-            #self.back_propagation(y_pred, y_train)
+            cost = self.cost(y_train, y_pred)
+            self.back_propagation(y_train, y_pred)
             self.gradient_descent()
 
             if epoch % 10 == 0 or epoch == 1:
