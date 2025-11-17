@@ -1,0 +1,5 @@
+argopt==0.9.1
+git-fame==3.1.1
+numpy==2.3.5
+tabulate==0.9.0
+tqdm==4.67.1
