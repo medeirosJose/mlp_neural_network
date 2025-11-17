@@ -34,9 +34,3 @@ def cce_derivative(y_true, y_pred):
     num_samples = y_true.shape[0]
 
     return - (y_true / y_pred) / num_samples
-    # é numericamente instável. Gera um gradiente muito grande
-    # quando y_pred está próximo de 0.
-
-    # versão alternativa usando derivada softmax + CCE,
-    # softmax na ultima camada (problema de classificação multi-classe)
-    # return (y_pred - y_true) / num_samples
