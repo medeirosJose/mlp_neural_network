@@ -1,9 +1,5 @@
 """ Module for the neutral network class"""
-import numpy as np
-from src.core.layer import Layer 
 from src.costs.gradient_descent import gradient_descent_layer
-#from src.costs.cce import cce, cce_derivative
-#from src.costs.mse import mse, mse_derivative
 
 class Network:
     """
@@ -25,13 +21,22 @@ class Network:
 
     def add_layer(self, layer):
         """
-        Adds a layer to the network
+        Adds a layer to the network.
+
+        Args:
+            layer (Layer): A Layer object
         """
         self.layers.append(layer)
 
     def feed_forward(self, inputs):
         """
         Execute the feedforward for all layers.
+
+        Args:
+            inputs (array): The input data for the network.
+
+        Returns:
+            array: The final output (prediction) from the last layer.
         """
         current_out = inputs
 
@@ -47,7 +52,10 @@ class Network:
         """
         Execute the gradient descent.
         
-        Updates the weights and biases of each layer
+        Iterates over all layers in the network and updates their weights 
+        and biases using the gradients calculated during the backpropagation 
+        pass and the network's learning rate.
+
         """
         for layer in self.layers:
             w_next, b_next = gradient_descent_layer(
