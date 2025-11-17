@@ -1,7 +1,7 @@
 """ Module for the neutral network class"""
 import numpy as np
 from src.core.layer import Layer 
-from src.optimizers.gradient_descent import gradient_descent_layer
+from src.costs.gradient_descent import gradient_descent_layer
 #from src.costs.cce import cce, cce_derivative
 #from src.costs.mse import mse, mse_derivative
 
@@ -24,10 +24,21 @@ class Network:
         self.learning_rate = learning_rate
 
     def add_layer(self, layer):
-        pass
+        """
+        Adds a layer to the network
+        """
+        self.layers.append(layer)
 
     def feed_forward(self, inputs):
-        pass
+        """
+        Execute the feedforward for all layers.
+        """
+        current_out = inputs
+
+        for layer in self.layers:
+            current_out = layer.feed_forward(current_out)
+
+        return current_out
 
     def back_propagation(self):
         pass
