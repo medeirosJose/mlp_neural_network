@@ -58,7 +58,7 @@ def initialize_biases(n_outputs, value=0.0):
         value (float, optional): Bias value to initialize with. Defaults to 0.0.
             It's set as optional since some activation functions may benefit from non-zero biases.
     Returns:
-        numpy.ndarray: Bias vector of shaep (1, n_outputs).
+        numpy.ndarray: Bias vector of shaeo (n_outputs, 1).
     """
     print("type of n_outputs:", type(n_outputs))
-    return np.full((1, n_outputs), value)
+    return np.full((n_outputs, 1), value)
