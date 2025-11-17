@@ -1,4 +1,7 @@
+"""Identity activation function implementation."""
+
 import numpy as np
+
 
 def identity(v):
     """
@@ -10,6 +13,7 @@ def identity(v):
         array: The input array, unchanged.
     """
     return v
+
 
 def identity_derivative(v):
     """

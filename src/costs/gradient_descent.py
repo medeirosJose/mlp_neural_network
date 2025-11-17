@@ -1,7 +1,5 @@
 """Gradient descent implementation for updating weights and biases of a neural network layer."""
 
-import numpy as np
-
 
 def gradient_descent_layer(weights, biases, dw, db, learning_rate):
     """Update weights and biases using gradient descent. Implementation based on professor's slides.
