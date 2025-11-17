@@ -1,5 +1,6 @@
 """Module for the neutral network class"""
 
+import numpy as np
 from src.costs.gradient_descent import gradient_descent_layer
 
 
@@ -114,13 +115,13 @@ class Network:
                 self.back_propagation(y_train, y_pred)
                 self.gradient_descent()
 
-                if epoch % 10 == 0 or epoch == 1:
+                if epoch % 5 == 0 or epoch == 1:
                     print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {cost:.4f}")
 
             print("Complete training")
             return
 
-        elif batch_size > 0:
+        for epoch in range(1, epochs + 1):
 
             random_indices = np.random.permutation(num_samples)
             x_train = x_train[:, random_indices]
@@ -145,7 +146,7 @@ class Network:
 
             epoch_cost /= num_batches
 
-            if epoch % 10 == 0 or epoch == 1:
+            if epoch % 5 == 0 or epoch == 1:
                 print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {epoch_cost:.4f}")
 
         print("Complete training")
