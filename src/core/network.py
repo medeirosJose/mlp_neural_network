@@ -60,5 +60,28 @@ class Network:
             layer.weights = w_next
             layer.biases = b_next
 
-    def fit(self):
-        pass
+    def train(self, x_train, y_train, epochs):
+        """
+        The main training loop of the network.
+        
+        iterates over the training data for a number of epochs,
+        executing the complete learning cycle (forward, backward, update)
+
+        Args:
+            X_train (array): The input data for training.
+            y_train (array): The training labels (correct answers).
+            epochs (int): The number of times the training cycle should
+              be repeated over the entire dataset.
+        """
+        print(f"Starting training by {epochs} epochs...")
+        for epoch in range (1, epochs+1):
+
+            y_pred = self.feed_forward(x_train)
+            cost = self.cost(y_pred, y_train)
+            #self.back_propagation(y_pred, y_train)
+            self.gradient_descent()
+
+            if epoch % 10 == 0 or epoch == 1:
+                print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {cost:.4f}")
+
+        print("Complete training")
