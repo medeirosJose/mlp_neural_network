@@ -27,20 +27,19 @@ def initialize_weights(
 
     weight = 0
     if method == "random":
-        weight = np.random.randn(n_inputs, n_outputs) * 0.1
+        weight = np.random.randn(n_outputs, n_inputs) * 0.1
 
     elif method == "xavier_uniform":
         limit = np.sqrt(6.0 / float(n_inputs + n_outputs))
-        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+        weight = np.random.uniform(-limit, limit, size=(n_outputs, n_inputs))
 
     elif method == "he_uniform":
         limit = np.sqrt(6.0 / float(n_inputs))
-        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+        weight = np.random.uniform(-limit, limit, size=(n_outputs, n_inputs))
 
     elif method == "lecun_uniform":
         limit = np.sqrt(3.0 / float(n_inputs))
-        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
-
+        weight = np.random.uniform(-limit, limit, size=(n_outputs, n_inputs))
     else:
         raise ValueError(
             f"Unknown initialization method '{method}'. "
