@@ -3,6 +3,8 @@
 import numpy as np
 from src.core.initialization import initialize_weights, initialize_biases
 
+# pylint: disable=too-many-instance-attributes, too-many-arguments, too-many-positional-arguments
+
 
 # interesting video for this part ->
 # https://www.youtube.com/watch?v=gmjzbpSVY1A&list=PLQVvvaa0QuDcjD5BAw2DxE6OF2tius3V3&index=6
