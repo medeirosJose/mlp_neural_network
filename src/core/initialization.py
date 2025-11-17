@@ -22,8 +22,6 @@ def initialize_weights(
     Returns:
         numpy.ndarray: An array of shape (n_inputs, n_outputs) containing the initialized weights.
     """
-    print("type of n_inputs:", type(n_inputs))
-    print("type of n_outputs:", type(n_outputs))
 
     weight = 0
     if method == "random":
@@ -33,18 +31,31 @@ def initialize_weights(
         limit = np.sqrt(6.0 / float(n_inputs + n_outputs))
         weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
 
+    elif method == "xavier_normal":
+        limit = np.sqrt(2.0 / float(n_inputs + n_outputs))
+        weight = np.random.normal(0, limit, size=(n_inputs, n_outputs))
+
     elif method == "he_uniform":
         limit = np.sqrt(6.0 / float(n_inputs))
         weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+
+    elif method == "he_normal":
+        limit = np.sqrt(2.0 / float(n_inputs))
+        weight = np.random.normal(0, limit, size=(n_inputs, n_outputs))
 
     elif method == "lecun_uniform":
         limit = np.sqrt(3.0 / float(n_inputs))
         weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
 
+    elif method == "lecun_normal":
+        limit = np.sqrt(1.0 / float(n_inputs))
+        weight = np.random.normal(0, limit, size=(n_inputs, n_outputs))
+
     else:
         raise ValueError(
             f"Unknown initialization method '{method}'. "
-            f"Valid options are: 'random', 'xavier_uniform', 'he_uniform', 'lecun_uniform'."
+            f"Valid options are: 'random', 'xavier_uniform', 'xavier_normal', "
+            f"'he_uniform', 'he_normal', 'lecun_uniform', 'lecun_normal'."
         )
 
     return weight
