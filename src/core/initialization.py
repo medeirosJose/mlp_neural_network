@@ -20,36 +20,36 @@ def initialize_weights(
         ValueError: If an unsupported initialization method is provided.
 
     Returns:
-        numpy.ndarray: An array of shape (n_inputs, n_outputs) containing the initialized weights.
+        numpy.ndarray: An array of shape (n_outputs, n_inputs) containing the initialized weights.
     """
 
     weight = 0
     if method == "random":
-        weight = np.random.randn(n_inputs, n_outputs) * 0.1
+        weight = np.random.randn(n_outputs, n_inputs) * 0.1
 
     elif method == "xavier_uniform":
         limit = np.sqrt(6.0 / float(n_inputs + n_outputs))
-        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+        weight = np.random.uniform(-limit, limit, size=(n_outputs, n_inputs))
 
     elif method == "xavier_normal":
         limit = np.sqrt(2.0 / float(n_inputs + n_outputs))
-        weight = np.random.normal(0, limit, size=(n_inputs, n_outputs))
+        weight = np.random.normal(0.0, limit, size=(n_outputs, n_inputs))
 
     elif method == "he_uniform":
         limit = np.sqrt(6.0 / float(n_inputs))
-        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+        weight = np.random.uniform(-limit, limit, size=(n_outputs, n_inputs))
 
     elif method == "he_normal":
         limit = np.sqrt(2.0 / float(n_inputs))
-        weight = np.random.normal(0, limit, size=(n_inputs, n_outputs))
+        weight = np.random.normal(0.0, limit, size=(n_outputs, n_inputs))
 
     elif method == "lecun_uniform":
         limit = np.sqrt(3.0 / float(n_inputs))
-        weight = np.random.uniform(-limit, limit, size=(n_inputs, n_outputs))
+        weight = np.random.uniform(-limit, limit, size=(n_outputs, n_inputs))
 
     elif method == "lecun_normal":
         limit = np.sqrt(1.0 / float(n_inputs))
-        weight = np.random.normal(0, limit, size=(n_inputs, n_outputs))
+        weight = np.random.normal(0.0, limit, size=(n_outputs, n_inputs))
 
     else:
         raise ValueError(
@@ -71,5 +71,4 @@ def initialize_biases(n_outputs, value=0.0):
     Returns:
         numpy.ndarray: Bias vector of shaeo (n_outputs, 1).
     """
-    print("type of n_outputs:", type(n_outputs))
     return np.full((n_outputs, 1), value)
