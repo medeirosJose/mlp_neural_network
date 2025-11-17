@@ -22,8 +22,6 @@ def initialize_weights(
     Returns:
         numpy.ndarray: An array of shape (n_inputs, n_outputs) containing the initialized weights.
     """
-    print("type of n_inputs:", type(n_inputs))
-    print("type of n_outputs:", type(n_outputs))
 
     weight = 0
     if method == "random":
@@ -59,5 +57,4 @@ def initialize_biases(n_outputs, value=0.0):
     Returns:
         numpy.ndarray: Bias vector of shaeo (n_outputs, 1).
     """
-    print("type of n_outputs:", type(n_outputs))
     return np.full((n_outputs, 1), value)
