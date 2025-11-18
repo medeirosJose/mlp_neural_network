@@ -82,6 +82,9 @@ class Network:
             layer.weights = w_next
             layer.biases = b_next
 
+    def predict(self, X): 
+        return self.feed_forward(X)
+    
     def train(self, x_train, y_train, epochs, batch_size=0):
         """
         The main training loop of the network.
@@ -107,19 +110,24 @@ class Network:
         print(f"Starting training by {epochs} epochs...")
         num_samples = x_train.shape[1]
 
+        loss_history = []
+         
         if batch_size == 0:
 
             for epoch in range(1, epochs + 1):
                 y_pred = self.feed_forward(x_train)
                 cost = self.cost(y_train, y_pred)
+                
+                loss_history.append(cost)
+                
                 self.back_propagation(y_train, y_pred)
                 self.gradient_descent()
 
                 if epoch % 5 == 0 or epoch == 1:
-                    print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {cost:.4f}")
+                    print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {avg_cost:.4f}")
 
             print("Complete training")
-            return
+            return {"loss": loss_history, "y_pred_train": y_pred}
 
         for epoch in range(1, epochs + 1):
 
@@ -144,9 +152,14 @@ class Network:
                 self.back_propagation(y_batch, y_pred)
                 self.gradient_descent()
 
-            epoch_cost /= num_batches
+            avg_cost = epoch_cost / num_batches
+            loss_history.append(avg_cost)
 
             if epoch % 5 == 0 or epoch == 1:
-                print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {epoch_cost:.4f}")
+                print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {avg_cost:.4f}")
 
         print("Complete training")
+
+        final_pred = self.feed_forward(x_train)
+
+        return {"loss": loss_history, "y_pred_train": final_pred}

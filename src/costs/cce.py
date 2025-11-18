@@ -34,3 +34,6 @@ def cce_derivative(y_true, y_pred):
     num_samples = y_true.shape[0]
 
     return - (y_true / y_pred) / num_samples
+
+def cce_derivative_soft(y_true, y_pred):
+    return y_pred - y_true
