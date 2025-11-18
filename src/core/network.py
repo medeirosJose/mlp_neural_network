@@ -82,9 +82,9 @@ class Network:
             layer.weights = w_next
             layer.biases = b_next
 
-    def predict(self, X): 
+    def predict(self, X):
         return self.feed_forward(X)
-    
+
     def train(self, x_train, y_train, epochs, batch_size=0):
         """
         The main training loop of the network.
@@ -111,20 +111,20 @@ class Network:
         num_samples = x_train.shape[1]
 
         loss_history = []
-         
+
         if batch_size == 0:
 
             for epoch in range(1, epochs + 1):
                 y_pred = self.feed_forward(x_train)
                 cost = self.cost(y_train, y_pred)
-                
+
                 loss_history.append(cost)
-                
+
                 self.back_propagation(y_train, y_pred)
                 self.gradient_descent()
 
                 if epoch % 5 == 0 or epoch == 1:
-                    print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {avg_cost:.4f}")
+                    print(f"[ Epoch {epoch}/{epochs} ] --- Cost: {cost:.4f}")
 
             print("Complete training")
             return {"loss": loss_history, "y_pred_train": y_pred}
@@ -132,8 +132,8 @@ class Network:
         for epoch in range(1, epochs + 1):
 
             random_indices = np.random.permutation(num_samples)
-            x_train = x_train[:, random_indices]
-            y_train = y_train[:, random_indices]
+            x_shuffled = x_train[:, random_indices]
+            y_shuffled = y_train[:, random_indices]
 
             epoch_cost = 0.0
             num_batches = 0
@@ -141,8 +141,8 @@ class Network:
             for start_idx in range(0, num_samples, batch_size):
                 end_idx = start_idx + batch_size
 
-                x_batch = x_train[:, start_idx:end_idx]
-                y_batch = y_train[:, start_idx:end_idx]
+                x_batch = x_shuffled[:, start_idx:end_idx]
+                y_batch = y_shuffled[:, start_idx:end_idx]
 
                 y_pred = self.feed_forward(x_batch)
                 cost = self.cost(y_batch, y_pred)
