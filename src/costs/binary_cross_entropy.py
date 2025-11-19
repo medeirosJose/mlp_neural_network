@@ -16,11 +16,10 @@ def binary_cross_entropy(real_values, predicted_values):
     #avoid log(0), cause generate infinite result
     eps = 1e-15
     predicted_values = np.clip(predicted_values, eps, 1 - eps)
-    n = real_values.shape[0]
-    return -(np.sum(real_values * np.log(predicted_values) +
-                    (1 - real_values) * np.log(1 - predicted_values)
-                )
-            )/n
+    return -np.mean(
+        real_values * np.log(predicted_values) +
+        (1 - real_values) * np.log(1 - predicted_values)
+    )
 
 def binary_cross_entropy_derivative(real_values, predicted_values):
     """
