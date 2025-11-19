@@ -132,8 +132,8 @@ class Network:
         for epoch in range(1, epochs + 1):
 
             random_indices = np.random.permutation(num_samples)
-            x_train = x_train[:, random_indices]
-            y_train = y_train[:, random_indices]
+            x_shuffled = x_train[:, random_indices]
+            y_shuffled = y_train[:, random_indices]
 
             epoch_cost = 0.0
             num_batches = 0
@@ -141,8 +141,8 @@ class Network:
             for start_idx in range(0, num_samples, batch_size):
                 end_idx = start_idx + batch_size
 
-                x_batch = x_train[:, start_idx:end_idx]
-                y_batch = y_train[:, start_idx:end_idx]
+                x_batch = x_shuffled[:, start_idx:end_idx]
+                y_batch = y_shuffled[:, start_idx:end_idx]
 
                 y_pred = self.feed_forward(x_batch)
                 cost = self.cost(y_batch, y_pred)
