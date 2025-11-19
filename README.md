@@ -280,3 +280,15 @@ Many references were used to implement this project. Below are some of the most 
   https://realpython.com/python-ai-neural-network/#python-ai-starting-to-build-your-first-neural-network
 
 </details>
+
+<details>
+<summary>6. Data Processing</summary>
+
+- **ML-From-Scratch by eriklindernoren – GitHub, line 104**  
+  https://github.com/eriklindernoren/ML-From-Scratch/blob/master/mlfromscratch/utils/data_manipulation.py
+
+- **Scikit Learn Preprocessing - Scikit Learn Library on GitHub, line 740**  
+  https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/preprocessing/_data.py
+
+
+</details>
