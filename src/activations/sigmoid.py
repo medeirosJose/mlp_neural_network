@@ -12,6 +12,7 @@ def sigmoid(v):
 
     Returns: array: the element-wise sigmoid activation of the input.
     """
+    v = np.clip(v, -500, 500) 
     return 1/(1+np.exp(-v))
 
 def sigmoid_derivative(v):
