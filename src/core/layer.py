@@ -37,12 +37,13 @@ class Layer:
         Initializes the layer's parameters (weights and biases).
 
         Args:
-            n_inputs (int): --
-            n_outputs (int): --
+            n_inputs (int): The number of input neurons for this layer.
+            n_outputs (int): The number of output neurons for this layer.
             activation_function (function): The activation function for this layer
             activation_derivative (function): The derivative of the activation function
-            weight_init_method: --
-            bias_init_value: --
+            weight_init_method (function or str): Method used to initialize the layer's weights, 
+                as, 'random', 'xavier', 'he', 'lecun'.
+            bias_init_value:  Initial value(s) for the bias term(s) of the layer.
         """
 
         self.n_inputs = n_inputs
