@@ -82,8 +82,20 @@ class Network:
             layer.weights = w_next
             layer.biases = b_next
 
-    def predict(self, X):
-        return self.feed_forward(X)
+    def predict(self, x):
+        """
+        Generates predictions for the given input data using the network.
+
+        Passes the input through all network layers in a forward pass
+        to compute the output values.
+
+        Args:
+            X (array): The input data for which predictions are to be made.
+
+        Returns:
+            array: The network's output predictions for the input data.
+        """
+        return self.feed_forward(x)
 
     def train(self, x_train, y_train, epochs, batch_size=0):
         """
@@ -112,6 +124,7 @@ class Network:
 
         loss_history = []
 
+        # training without mini-batches (full-batch gradient descent)
         if batch_size == 0:
 
             for epoch in range(1, epochs + 1):
@@ -129,6 +142,7 @@ class Network:
             print("Complete training")
             return {"loss": loss_history, "y_pred_train": y_pred}
 
+        # main training loop: iterate over epochs, shuffle data
         for epoch in range(1, epochs + 1):
 
             random_indices = np.random.permutation(num_samples)
@@ -138,6 +152,7 @@ class Network:
             epoch_cost = 0.0
             num_batches = 0
 
+            # iterate over mini-batches within the current epoch
             for start_idx in range(0, num_samples, batch_size):
                 end_idx = start_idx + batch_size
 

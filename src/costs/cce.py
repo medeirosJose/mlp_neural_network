@@ -36,4 +36,17 @@ def cce_derivative(y_true, y_pred):
     return - (y_true / y_pred) / num_samples
 
 def cce_derivative_soft(y_true, y_pred):
+    """
+    Computes the derivative of the Categorical Cross-Entropy loss 
+    with respect to the softmax outputs.
+
+    This derivative is used during backpropagation to calculate 
+    the gradient for updating network weights.
+
+    y_true (array): True labels in one-hot encoded format.
+        y_pred (array): Predicted probabilities for each class.
+
+    Returns:
+        array: the element-wise derivative of the CCE loss.
+    """
     return y_pred - y_true
