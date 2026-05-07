@@ -1,3 +1,13 @@
+## Notice
+
+This GitHub repository is a mirror/migration of the project originally developed and hosted on the Federal University of Santa Catarina GitLab instance:
+
+https://codigos.ufsc.br/medeiros.jose/rede-neural-mlp
+
+The commit history, branches, and tags were preserved during the migration whenever possible.
+
+----
+
 <div style="width: 100%; padding: 20px; border-radius: 12px;
             background: #f5f5f5; display: flex; align-items: center;
             gap: 20px; border: 1px solid #ddd;"><div style="font-size: 1.2rem; color: black; font-weight: bold;">
