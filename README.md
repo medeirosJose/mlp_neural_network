@@ -1,3 +1,18 @@
+
+
+# MLP - Multi-Layer Perceptron from Scratch
+
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Neural_network.svg"
+       alt="Neural Network Banner"
+       width="180">
+</p>
+
+<br>
+This project involves implementing a Multi-Layer Perceptron (MLP) neural network from scratch using Python and NumPy. It is part of the final assignment for the Machine Learning course taught by Prof. Dr. Eduardo Inácio Camilo at Universidade Federal de Santa Catarina - UFSC. The implemented MLP should be capable of handling **regression, binary classification, and multi-class classification tasks**.
+
+In this implementation, we are **not allowed to use** any machine learning libraries such as **TensorFlow, Keras or PyTorch**. The only libraries to help throughtout this journey is Numpy for numerical operaitons.
+
 ## Notice
 
 This GitHub repository is a mirror/migration of the project originally developed and hosted on the Federal University of Santa Catarina GitLab instance:
@@ -6,23 +21,6 @@ https://codigos.ufsc.br/medeiros.jose/rede-neural-mlp
 
 The commit history, branches, and tags were preserved during the migration whenever possible.
 
-----
-
-<div style="width: 100%; padding: 20px; border-radius: 12px;
-            background: #f5f5f5; display: flex; align-items: center;
-            gap: 20px; border: 1px solid #ddd;"><div style="font-size: 1.2rem; color: black; font-weight: bold;">
-    MLP - Multi Layer Perceptron from Scratch
-     </div>
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Neural_network.svg"
-         alt="Neural Network Banner" style="height: 80px;">
-          
-     
-</div>
-
-<br>
-This project involves implementing a Multi-Layer Perceptron (MLP) neural network from scratch using Python and NumPy. It is part of the final assignment for the Machine Learning course taught by Prof. Dr. Eduardo Inácio Camilo at Universidade Federal de Santa Catarina - UFSC. The implemented MLP should be capable of handling **regression, binary classification, and multi-class classification tasks**.
-
-In this implementation, we are **not allowed to use** any machine learning libraries such as **TensorFlow, Keras or PyTorch**. The only libraries to help throughtout this journey is Numpy for numerical operaitons.
 
 ## Authors
 
